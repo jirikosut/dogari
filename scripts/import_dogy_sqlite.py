@@ -35,9 +35,16 @@ def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:60] or "stanice"
 
 
+TITLES = re.compile(r"\s+(C\.?\s?I\.?\s?B|CIB|G?Ch|JCh|VCh|JW|ICh|MCh|Int\.?\s?Ch|Multi\s?Ch)\s?[.\-,].*$", re.I)
+
+
+def strip_titles(s):
+    return TITLES.sub("", (s or "").strip()).strip()
+
+
 def clean_name(full):
-    # "Byč Može A LA ITALIANA - CIB, Ch.PL" → bez titulů
-    return (full or "").split(" - ")[0].strip()
+    # "Byč Može A LA ITALIANA - CIB, Ch.PL" i "X Y C.I.B.-J, JCh.CZ" → bez titulů
+    return strip_titles((full or "").split(" - ")[0])
 
 
 def load(path):
@@ -50,7 +57,7 @@ def load(path):
 
     kennels = {}
     for d in dogs:
-        k = (d["kennel"] or "").strip()
+        k = strip_titles(d["kennel"])
         if k and k not in kennels:
             kennels[k] = {"id": uid("kennel", k), "slug": f"{slugify(k)}-{uid('kennel', k)[:4]}", "name": k, "source": SOURCE}
 
@@ -68,7 +75,7 @@ def load(path):
             "reg_no": d["reg_no"],
             "titles": d["titles"],
             "breeding_approved": bool(d["breeding"]),
-            "kennel_id": kennels[d["kennel"].strip()]["id"] if (d["kennel"] or "").strip() else None,
+            "kennel_id": kennels[strip_titles(d["kennel"])]["id"] if strip_titles(d["kennel"]) else None,
             "sire_id": uid("dog", f) if f in ids and f != d["id"] else None,
             "dam_id": uid("dog", m) if m in ids and m != d["id"] else None,
             "source": SOURCE,
