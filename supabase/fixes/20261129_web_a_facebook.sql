@@ -120,7 +120,7 @@ update public.kennels set founded_year = 2010 where founded_year is null and low
 update public.kennels set founded_year = 2011 where founded_year is null and lower(regexp_replace(name, '[^[:alnum:]]', '', 'g')) = lower(regexp_replace('Happy Chilli Dogs', '[^[:alnum:]]', '', 'g'));
 update public.kennels set founded_year = 2004 where founded_year is null and lower(regexp_replace(name, '[^[:alnum:]]', '', 'g')) = lower(regexp_replace('Pretorian Dog', '[^[:alnum:]]', '', 'g'));
 
--- 2) Výstavy a výsledky: 322 akcí, 412 výsledků (neověřeno)
+-- 2) Výstavy a výsledky: 323 akcí, 413 výsledků (neověřeno)
 insert into public.events (id, kind, name, event_date, breed_id, url, verified, source, source_ref) values
   ('fd9976ed-21ac-5edf-9f1d-5b0ca3c96580', 'show', 'Výstava (název neuveden na webu stanice)', '2020-08-29', 'nemecka-doga', 'https://black-kler-white-cz.webnode.cz/adel-mirez-bohemia-gch-cz-ch-cz', false, 'web-stanice', 'https://black-kler-white-cz.webnode.cz/adel-mirez-bohemia-gch-cz-ch-cz'),
   ('bd311819-a2c6-5897-8cfd-78e12a0319c5', 'show', 'Výstava (podle webu stanice)', '2024-06-16', 'nemecka-doga', 'https://black-kler-white-cz.webnode.cz/adel-mirez-bohemia-gch-cz-ch-cz', false, 'web-stanice', 'https://black-kler-white-cz.webnode.cz/adel-mirez-bohemia-gch-cz-ch-cz'),
@@ -443,6 +443,7 @@ insert into public.events (id, kind, name, event_date, breed_id, url, verified, 
   ('bf989d98-5642-54f2-bbdd-74109b56e819', 'show', 'CACIB Intercanis Brno', '2026-07-12', 'nemecka-doga', 'https://www.facebook.com/groups/298310953592685', false, 'facebook-skupina', 'https://www.facebook.com/groups/298310953592685'),
   ('f387704f-131f-59cf-b7c7-ff0454366f68', 'show', 'CACIB Katowice (PL)', '2026-02-08', 'nemecka-doga', 'https://www.facebook.com/groups/298310953592685', false, 'facebook-skupina', 'https://www.facebook.com/groups/298310953592685'),
   ('169e821f-8c88-5426-ad59-ef2eacf21dee', 'show', 'CACIB Interdog Bohemia Mladá Boleslav', '2026-08-16', 'nemecka-doga', 'https://www.facebook.com/groups/298310953592685', false, 'facebook-skupina', 'https://www.facebook.com/groups/298310953592685'),
+  ('0fc204aa-6cd1-584d-b879-33b6d1676a3c', 'competition', '61. Bendův memoriál, Zbraslav u Brna', '2026-09-26', 'nemecka-doga', 'https://www.facebook.com/Klub.chovatelu.nemeckych.dog/', false, 'facebook-skupina', 'https://www.facebook.com/Klub.chovatelu.nemeckych.dog/'),
   ('43e6c52c-9707-50d1-8312-d76ed64c409e', 'show', 'NVP Klatovy', '2025-06-29', 'nemecka-doga', 'https://www.facebook.com/groups/298310953592685', false, 'facebook-skupina', 'https://www.facebook.com/groups/298310953592685')
 on conflict (id) do nothing;
 create temp table web_results (id uuid, event_id uuid, dog_id uuid, event_date date, class text, grade text, placement int, awards text, judge text, source text) on commit drop;
@@ -858,6 +859,7 @@ insert into web_results values
   ('fbece615-73c0-5bb1-a63b-2180ac9075bc', 'bf989d98-5642-54f2-bbdd-74109b56e819', 'a79790c7-8157-5efa-9433-7aaf60e2973e', '2026-07-12', null, 'V', 1, 'CACIB-V, BOV (třída veteránů)', null, 'facebook-skupina'),
   ('bea3d32f-779a-5332-af1f-63010badedcc', 'f387704f-131f-59cf-b7c7-ff0454366f68', '307145d5-22cf-5089-b5ce-6044cca86779', '2026-02-08', null, 'V', 1, 'JCACIB (třída mladých)', null, 'facebook-skupina'),
   ('3d184daf-584e-503a-a971-e22b4cbd4e76', '169e821f-8c88-5426-ad59-ef2eacf21dee', 'f553a242-e34d-51b7-8c3c-a421cddeefd1', '2026-08-16', null, 'V', 1, 'CAC, CACIB, BOB (třída šampionů)', 'Martina Kučerová', 'facebook-skupina'),
+  ('146fd6ee-ad54-5e47-aa1e-9c6d26e743fd', '0fc204aa-6cd1-584d-b879-33b6d1676a3c', '8f944554-edfd-562c-ba8f-2dbd8374a7b7', '2026-09-26', null, null, null, 'celkový vítěz (23 psů)', null, 'facebook-skupina'),
   ('365cfdf6-6e8d-5b94-b40a-1dc8bc138f35', '43e6c52c-9707-50d1-8312-d76ed64c409e', 'f553a242-e34d-51b7-8c3c-a421cddeefd1', '2025-06-29', null, 'V', 1, 'CAJC (třída mladých)', 'Lenka Fairaislová', 'facebook-skupina');
 -- vloží jen psy, kteří v databázi jsou, a jen když už pes nemá výsledek ze stejného dne
 insert into public.event_results (id, event_id, dog_id, class, grade, placement, awards, judge, verified, source)
