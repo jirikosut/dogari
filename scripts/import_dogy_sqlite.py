@@ -120,8 +120,9 @@ def push(table, rows, url, key, batch=500):
     for i in range(0, len(rows), batch):
         req = urllib.request.Request(
             f"{url}/rest/v1/{table}?on_conflict=id", data=json.dumps(rows[i:i + batch]).encode(), method="POST",
-            headers={"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json",
-                     "Prefer": "resolution=merge-duplicates,return=minimal"})
+            headers={"apikey": key, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=minimal",
+                     # starý service_role klíč (JWT) chce i Authorization; nový sb_secret_ stačí v apikey
+                     **({"Authorization": f"Bearer {key}"} if key.startswith("eyJ") else {})})
         try:
             urllib.request.urlopen(req, timeout=120).read()
         except urllib.error.HTTPError as e:
