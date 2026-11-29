@@ -22,6 +22,8 @@ export async function sendMagicLink(_: unknown, form: FormData) {
   if (error) {
     if (/signups not allowed|not found|Signups/i.test(error.message))
       return { error: "Tenhle e-mail zatím nemá účet. Účty zakládáme na vyžádání, požádej o něj přes formulář Zapojit se." };
+    if (/rate limit/i.test(error.message))
+      return { error: "Odeslali jsme teď moc přihlašovacích e-mailů. Zkus to prosím za hodinu, nebo použij odkaz z dřívějšího e-mailu." };
     return { error: error.message };
   }
   return { ok: true };

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { getSessionInfo } from "@/lib/supabase/server";
+import { AuthHashHandler } from "@/components/AuthHashHandler";
 
 export const metadata: Metadata = {
   title: "Dogaři – komunita chovatelů německých dog",
@@ -23,6 +24,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" />
       </head>
       <body>
+        <AuthHashHandler />
         <header className="top">
           <div className="in">
             <Link className="brand" href="/"><i />Dogaři</Link>

@@ -9,6 +9,9 @@ export default function Login() {
     <main className="main" style={{ maxWidth: 520, margin: "0 auto", width: "100%" }}>
       <section className="panel">
         <h1>Přihlášení</h1>
+        {typeof window !== "undefined" && window.location.search.includes("chyba") && (
+          <div className="notice">Přihlašovací odkaz už neplatí nebo byl použitý. Pošli si nový.</div>
+        )}
         <p className="muted">Bez hesla. Pošleme ti na e-mail odkaz, kterým se přihlásíš.</p>
         {state?.ok ? (
           <div className="okbox">Odkaz je na cestě. Zkontroluj e-mail (i složku hromadné nebo spam).</div>
