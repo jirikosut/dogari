@@ -107,6 +107,32 @@ update public.kennels k set
 from web_kennels w
 where lower(regexp_replace(k.name, '[^[:alnum:]]', '', 'g')) = lower(regexp_replace(w.name, '[^[:alnum:]]', '', 'g'));
 
+-- facebookové stránky stanic: odkaz, telefon, e-mail, web, rok založení, popis (doplní jen prázdná pole)
+update public.kennels set facebook = coalesce(nullif(facebook, ''), 'https://www.facebook.com/claudibohemica'), phone = coalesce(nullif(phone, ''), '723 627 556'),
+  email = coalesce(nullif(email, ''), 'claudiabohemica@email.cz'), web = coalesce(nullif(web, ''), 'https://claudiabohemica.com'), founded_year = coalesce(founded_year, 1999),
+  about = coalesce(nullif(about, ''), 'Mezinárodně chráněná chovatelská stanice Claudia Bohemica, založena 1999, člen FCI. Instagram claudiabohemica a greatdane.cz.'), updated_at = now()
+ where lower(regexp_replace(name, '[^[:alnum:]]', '', 'g')) = lower(regexp_replace('Claudia Bohemica', '[^[:alnum:]]', '', 'g'));
+update public.kennels set facebook = coalesce(nullif(facebook, ''), 'https://www.facebook.com/profile.php?id=100064810416634'), phone = coalesce(nullif(phone, ''), '603 441 932'),
+  email = coalesce(nullif(email, ''), 'hradeckahvezda@gmail.com'), web = coalesce(nullif(web, ''), 'https://hradeckahvezda.cz'), founded_year = coalesce(founded_year, null),
+  about = coalesce(nullif(about, ''), 'Modré německé dogy, dále jorkšírští teriéři a pražští krysaříci (stanice Hradecká star).'), updated_at = now()
+ where lower(regexp_replace(name, '[^[:alnum:]]', '', 'g')) = lower(regexp_replace('Hradecká hvězda', '[^[:alnum:]]', '', 'g'));
+update public.kennels set facebook = coalesce(nullif(facebook, ''), 'https://www.facebook.com/profile.php?id=100085207455075'), phone = coalesce(nullif(phone, ''), '731 176 441'),
+  email = coalesce(nullif(email, ''), 'davidberry@seznam.cz'), web = coalesce(nullif(web, ''), null), founded_year = coalesce(founded_year, null),
+  about = coalesce(nullif(about, ''), 'Psy nemáme v kotcích, ale v obýváku. Zakladatelka chovu: Harley Quin Edmont''s Angelic Eyes.'), updated_at = now()
+ where lower(regexp_replace(name, '[^[:alnum:]]', '', 'g')) = lower(regexp_replace('Štěpánčino dědictví', '[^[:alnum:]]', '', 'g'));
+update public.kennels set facebook = coalesce(nullif(facebook, ''), 'https://www.facebook.com/profile.php?id=100094127504258'), phone = coalesce(nullif(phone, ''), null),
+  email = coalesce(nullif(email, ''), null), web = coalesce(nullif(web, ''), null), founded_year = coalesce(founded_year, null),
+  about = coalesce(nullif(about, ''), null), updated_at = now()
+ where lower(regexp_replace(name, '[^[:alnum:]]', '', 'g')) = lower(regexp_replace('Královská doga', '[^[:alnum:]]', '', 'g'));
+update public.kennels set facebook = coalesce(nullif(facebook, ''), 'https://www.facebook.com/profile.php?id=100071667904426'), phone = coalesce(nullif(phone, ''), '607 512 825'),
+  email = coalesce(nullif(email, ''), 'h.evita@seznam.cz'), web = coalesce(nullif(web, ''), 'https://www.bohemicahastav.cz'), founded_year = coalesce(founded_year, null),
+  about = coalesce(nullif(about, ''), 'Bohemica Hastav Great Danes.'), updated_at = now()
+ where lower(regexp_replace(name, '[^[:alnum:]]', '', 'g')) = lower(regexp_replace('Bohemica Hastav', '[^[:alnum:]]', '', 'g'));
+update public.kennels set facebook = coalesce(nullif(facebook, ''), 'https://www.facebook.com/profile.php?id=100063663633873'), phone = coalesce(nullif(phone, ''), '608 646 624'),
+  email = coalesce(nullif(email, ''), 'mraque@seznam.cz'), web = coalesce(nullif(web, ''), 'https://mraque.cz'), founded_year = coalesce(founded_year, 2005),
+  about = coalesce(nullif(about, ''), 'Chovka německých dog založena kolem roku 2005, chová také gryfonky (Griffon Brussels).'), updated_at = now()
+ where lower(regexp_replace(name, '[^[:alnum:]]', '', 'g')) = lower(regexp_replace('von Mraque', '[^[:alnum:]]', '', 'g'));
+
 -- rok založení podle webu stanice
 update public.kennels set founded_year = 2012 where founded_year is null and lower(regexp_replace(name, '[^[:alnum:]]', '', 'g')) = lower(regexp_replace('Akira Primera Perra', '[^[:alnum:]]', '', 'g'));
 update public.kennels set founded_year = 2010 where founded_year is null and lower(regexp_replace(name, '[^[:alnum:]]', '', 'g')) = lower(regexp_replace('Bailey Ray', '[^[:alnum:]]', '', 'g'));
@@ -120,7 +146,7 @@ update public.kennels set founded_year = 2010 where founded_year is null and low
 update public.kennels set founded_year = 2011 where founded_year is null and lower(regexp_replace(name, '[^[:alnum:]]', '', 'g')) = lower(regexp_replace('Happy Chilli Dogs', '[^[:alnum:]]', '', 'g'));
 update public.kennels set founded_year = 2004 where founded_year is null and lower(regexp_replace(name, '[^[:alnum:]]', '', 'g')) = lower(regexp_replace('Pretorian Dog', '[^[:alnum:]]', '', 'g'));
 
--- 2) Výstavy a výsledky: 323 akcí, 413 výsledků (neověřeno)
+-- 2) Výstavy a výsledky: 368 akcí, 509 výsledků (neověřeno)
 insert into public.events (id, kind, name, event_date, breed_id, url, verified, source, source_ref) values
   ('fd9976ed-21ac-5edf-9f1d-5b0ca3c96580', 'show', 'Výstava (název neuveden na webu stanice)', '2020-08-29', 'nemecka-doga', 'https://black-kler-white-cz.webnode.cz/adel-mirez-bohemia-gch-cz-ch-cz', false, 'web-stanice', 'https://black-kler-white-cz.webnode.cz/adel-mirez-bohemia-gch-cz-ch-cz'),
   ('bd311819-a2c6-5897-8cfd-78e12a0319c5', 'show', 'Výstava (podle webu stanice)', '2024-06-16', 'nemecka-doga', 'https://black-kler-white-cz.webnode.cz/adel-mirez-bohemia-gch-cz-ch-cz', false, 'web-stanice', 'https://black-kler-white-cz.webnode.cz/adel-mirez-bohemia-gch-cz-ch-cz'),
@@ -444,7 +470,52 @@ insert into public.events (id, kind, name, event_date, breed_id, url, verified, 
   ('f387704f-131f-59cf-b7c7-ff0454366f68', 'show', 'CACIB Katowice (PL)', '2026-02-08', 'nemecka-doga', 'https://www.facebook.com/groups/298310953592685', false, 'facebook-skupina', 'https://www.facebook.com/groups/298310953592685'),
   ('169e821f-8c88-5426-ad59-ef2eacf21dee', 'show', 'CACIB Interdog Bohemia Mladá Boleslav', '2026-08-16', 'nemecka-doga', 'https://www.facebook.com/groups/298310953592685', false, 'facebook-skupina', 'https://www.facebook.com/groups/298310953592685'),
   ('0fc204aa-6cd1-584d-b879-33b6d1676a3c', 'competition', '61. Bendův memoriál, Zbraslav u Brna', '2026-09-26', 'nemecka-doga', 'https://www.facebook.com/Klub.chovatelu.nemeckych.dog/', false, 'facebook-skupina', 'https://www.facebook.com/Klub.chovatelu.nemeckych.dog/'),
-  ('43e6c52c-9707-50d1-8312-d76ed64c409e', 'show', 'NVP Klatovy', '2025-06-29', 'nemecka-doga', 'https://www.facebook.com/groups/298310953592685', false, 'facebook-skupina', 'https://www.facebook.com/groups/298310953592685')
+  ('43e6c52c-9707-50d1-8312-d76ed64c409e', 'show', 'NVP Klatovy', '2025-06-29', 'nemecka-doga', 'https://www.facebook.com/groups/298310953592685', false, 'facebook-skupina', 'https://www.facebook.com/groups/298310953592685'),
+  ('a75d673b-ed81-5732-87e9-f8655fc05b67', 'show', 'MVP Intercanis Brno', '2025-06-22', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('39680990-3a3e-577b-9a7b-c68f91a6ef2d', 'show', 'Speciální výstava německých dog – Memoriál V. Krse, Přeštice', '2026-10-03', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('dfadad2c-f76d-51b3-bc90-87f47511d7ff', 'show', 'EuDDC Senec', '2026-05-02', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('39dffb94-161d-5f22-adc9-7e157982ae44', 'show', '57. klubová výstava KCHND, Jedovnice', '2026-06-13', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('98e767db-a231-5715-a114-42813e7fb9b7', 'show', 'II. klubová výstava německých dog, Jedovnice', '2026-06-14', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('83619464-4c9b-50c4-9ad9-3bd30117f2a9', 'show', 'Danube CACIB Bratislava', '2024-10-26', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('72fd7246-d97e-5345-adaa-fae33f3db7a8', 'show', 'Danube CACIB Bratislava', '2024-10-27', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('984983f7-d762-5cb2-bf81-25c693777f06', 'show', 'Výstava Tesáre (SK)', '2025-05-24', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('d899d30a-1117-523f-a232-e39d9340b709', 'show', 'MVP České Budějovice', '2026-10-11', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('36855665-4010-57b8-b89b-51b54a9bfa92', 'show', 'Danube CACIB Bratislava', '2026-10-23', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('cd00e0ca-9f4d-5c7f-951a-94d5dd1c6311', 'show', 'Danube CACIB Bratislava', '2026-10-24', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('dbc41acb-047f-578f-bdf1-1e3530f5c120', 'show', 'Danube CACIB Bratislava', '2026-10-25', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('2b297cb8-0db1-5e27-ab16-918637be6416', 'show', 'Speciální výstava dog Wrocław (PL)', '2026-09-12', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('842f2362-4e00-56de-863c-14f5f5306541', 'show', 'NVP Brno „Vánočka“', '2026-11-29', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('18512dbb-0049-5191-a9c0-a4235861b5ad', 'show', '56. klubová výstava KCHND, Jedovnice', '2025-05-31', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('4fde0d8f-bfde-54bd-a4eb-f9ef87424e95', 'show', 'II. klubová výstava, Jedovnice', '2025-06-01', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('9f9dd821-85b4-5c1c-82d5-377e4efb3d46', 'show', 'CACIB Tulln (AT)', '2026-10-03', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('527608e9-d521-5c36-82d5-728785de0370', 'show', 'CACIB Tulln (AT)', '2026-10-04', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('bd478808-152e-5631-aaaf-5a6e224f7b9c', 'show', '53. klubová výstava německých dog, Řásná', '2022-06-18', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('e05b17b4-a2a3-582d-b88b-336ca895b573', 'show', 'WDS Světová výstava psů Brno', '2021-10-02', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('220a93ae-68e2-5c3b-96ca-10c3ae92c52f', 'competition', '58. Bendův memoriál, Zbraslav u Brna', '2023-10-14', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('ce66d452-34cf-57a2-8f12-38332204a054', 'competition', '59. Bendův memoriál, Zbraslav u Brna', '2024-09-28', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('65021861-284d-57f4-aef7-d4e89e6ca145', 'show', 'Speciální výstava německých dog, Mladá Boleslav', '2018-05-08', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('c87198b9-b27c-5b38-bd96-8124c748c856', 'show', 'DuoCACIB Brno', '2022-02-05', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('24b89d7a-c3ad-514e-970d-0718c332b546', 'show', 'DuoCACIB Brno', '2022-02-06', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('61f261a4-4d07-54d3-bb92-61c57051dfa0', 'show', 'MVP Olomouc', '2023-09-10', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('5bb11ed0-deb3-522e-8922-218d3e75b47f', 'show', 'Jubilejní speciální výstava (SK)', '2022-05-15', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('f72c5c99-600e-590f-a96c-29724e953252', 'show', 'Nitra Dog Expo – President Cup', '2019-06-07', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('552fcd56-693d-51b4-a3cf-10feffa60e80', 'show', 'Duo Danube CACIB (SK)', '2025-08-15', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('27760bdf-9b6a-5eeb-b109-c3c676b8d832', 'show', 'Duo Danube CACIB (SK)', '2025-08-16', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('5579f31d-1bd6-59d9-9327-9a7fd9d41d1c', 'show', 'Duo Danube CACIB (SK)', '2025-08-17', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('ce3c921e-de50-517b-8b68-39a040d7d17a', 'show', 'EuDDC 2026 – klubová výstava', '2026-05-02', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('e3bc3998-4445-5f17-9a16-f0740bd07e3b', 'show', 'EuDDC 2026', '2026-05-03', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('1f7f01c9-819e-5fdf-93bd-e233f670c542', 'show', 'Klubová výstava KyDD (DE)', '2023-07-15', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('73b8ef9e-4374-5576-abf5-0a6cebc63e9c', 'show', 'Klubová výstava KyDD (DE)', '2023-07-16', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('a5778722-7784-5723-b702-9426a839be68', 'show', 'European Dog Show Brno', '2025-04-12', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('968cf6b1-0365-5006-8bbe-d62ecc6e917e', 'show', 'Winter TrioCACIB Prague Expo Dog', '2023-12-08', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('c202312a-1105-548c-89f3-22027120b541', 'show', 'Winter TrioCACIB Prague Expo Dog', '2023-12-09', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('b4406324-1972-5dc3-b76a-bb4f2f15e774', 'show', 'Winter TrioCACIB Prague Expo Dog', '2023-12-10', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('8bba594e-e6c3-5209-b8c9-37d1f05f9f83', 'show', 'CACIB Brno', '2018-02-03', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('aba3660d-1215-5f49-95b3-e2c7f2c13fd0', 'show', '55. klubová výstava německých dog, Jedovnice', '2024-06-15', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('b827e185-c480-54e0-a7d7-ba167a7ad2f7', 'show', 'II. klubová výstava německých dog, Jedovnice', '2024-06-16', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('c0b9d672-41d3-5b77-aa3f-ea1dcb1bcdd4', 'show', '30. Jubilejní výstava', '2022-12-04', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('2b2021c7-79b5-5dd2-a925-1a6f57b17d8d', 'show', 'Krajská VI. Podřipská výstava Martiněves', '2022-07-23', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/'),
+  ('08da4e52-e8e7-55c7-90b1-1659a77e0bef', 'show', 'NVP Klatovy', '2026-06-28', 'nemecka-doga', 'https://www.facebook.com/search/posts/', false, 'facebook-skupina', 'https://www.facebook.com/search/posts/')
 on conflict (id) do nothing;
 create temp table web_results (id uuid, event_id uuid, dog_id uuid, event_date date, class text, grade text, placement int, awards text, judge text, source text) on commit drop;
 insert into web_results values
@@ -860,7 +931,103 @@ insert into web_results values
   ('bea3d32f-779a-5332-af1f-63010badedcc', 'f387704f-131f-59cf-b7c7-ff0454366f68', '307145d5-22cf-5089-b5ce-6044cca86779', '2026-02-08', null, 'V', 1, 'JCACIB (třída mladých)', null, 'facebook-skupina'),
   ('3d184daf-584e-503a-a971-e22b4cbd4e76', '169e821f-8c88-5426-ad59-ef2eacf21dee', 'f553a242-e34d-51b7-8c3c-a421cddeefd1', '2026-08-16', null, 'V', 1, 'CAC, CACIB, BOB (třída šampionů)', 'Martina Kučerová', 'facebook-skupina'),
   ('146fd6ee-ad54-5e47-aa1e-9c6d26e743fd', '0fc204aa-6cd1-584d-b879-33b6d1676a3c', '8f944554-edfd-562c-ba8f-2dbd8374a7b7', '2026-09-26', null, null, null, 'celkový vítěz (23 psů)', null, 'facebook-skupina'),
-  ('365cfdf6-6e8d-5b94-b40a-1dc8bc138f35', '43e6c52c-9707-50d1-8312-d76ed64c409e', 'f553a242-e34d-51b7-8c3c-a421cddeefd1', '2025-06-29', null, 'V', 1, 'CAJC (třída mladých)', 'Lenka Fairaislová', 'facebook-skupina');
+  ('365cfdf6-6e8d-5b94-b40a-1dc8bc138f35', '43e6c52c-9707-50d1-8312-d76ed64c409e', 'f553a242-e34d-51b7-8c3c-a421cddeefd1', '2025-06-29', null, 'V', 1, 'CAJC (třída mladých)', 'Lenka Fairaislová', 'facebook-skupina'),
+  ('d7af3ef9-2c53-5413-a958-d1c0186aad58', 'a75d673b-ed81-5732-87e9-f8655fc05b67', '6812d287-0229-5b48-8b71-583f8b400d97', '2025-06-22', null, 'V', 1, 'CAC, CACIB, BOB (třída otevřená)', 'Milan Krinke', 'facebook-skupina'),
+  ('7a618d3d-2982-5b0b-ac69-7bbcaeed96a9', '39680990-3a3e-577b-9a7b-c68f91a6ef2d', '6812d287-0229-5b48-8b71-583f8b400d97', '2026-10-03', null, 'V', 1, 'CAC (třída šampionů)', 'M. Franzetti', 'facebook-skupina'),
+  ('518103b6-45d0-5708-b357-cc79bf18b643', 'dfadad2c-f76d-51b3-bc90-87f47511d7ff', 'f69547a1-4480-5d53-afc9-b635077c511b', '2026-05-02', null, 'V', 1, '', null, 'facebook-skupina'),
+  ('f0399a96-b0b8-5362-9b3b-feb20e32a58a', '39680990-3a3e-577b-9a7b-c68f91a6ef2d', 'c6b13a29-4f1b-526a-827b-7978289f46f1', '2026-10-03', null, 'V', 1, 'CAJC, BOJ, BOB, nejlepší pohyb', 'M. Franzetti', 'facebook-skupina'),
+  ('984742ec-80fc-5f40-ab4e-ccd2947ef8f4', '39680990-3a3e-577b-9a7b-c68f91a6ef2d', '29ca627b-b1cf-5a6b-b399-49c9b2c8db8b', '2026-10-03', null, 'V', 1, 'CAJC', 'M. Franzetti', 'facebook-skupina'),
+  ('3a053b4d-97ec-5993-9474-c979ee600c9f', '39dffb94-161d-5f22-adc9-7e157982ae44', 'c6b13a29-4f1b-526a-827b-7978289f46f1', '2026-06-13', null, 'VN', 1, '', 'Siniša Cujan', 'facebook-skupina'),
+  ('f0d6fa50-129b-5ffa-9c14-47c9941784bf', '39dffb94-161d-5f22-adc9-7e157982ae44', 'cbb7b75e-ed0c-508d-bad3-8b90720a31cb', '2026-06-13', null, 'VN', 2, '', 'Siniša Cujan', 'facebook-skupina'),
+  ('7a830d5a-6b92-5e83-827f-e6b94ada99d8', '39dffb94-161d-5f22-adc9-7e157982ae44', '493a98d8-d33c-5701-b0d1-8b8eaf3b2264', '2026-06-13', null, 'VN', 1, '', 'Siniša Cujan', 'facebook-skupina'),
+  ('4aa5eb63-4b5d-503a-af61-ef2d9c5c4b08', '39dffb94-161d-5f22-adc9-7e157982ae44', '4338c30f-f2d7-5e33-a71f-ba40007acc20', '2026-06-13', null, 'VN', 1, 'BP', 'Siniša Cujan', 'facebook-skupina'),
+  ('559c07cd-ab78-566d-aa94-a49e9b282b62', '39dffb94-161d-5f22-adc9-7e157982ae44', '529ba268-0b7a-5187-b7f8-71ab2200e560', '2026-06-13', null, 'V', 1, '(třída čestná)', 'Siniša Cujan', 'facebook-skupina'),
+  ('6cbccdfd-f62f-5daf-ba28-f83668ddc1c9', '98e767db-a231-5715-a114-42813e7fb9b7', 'c6b13a29-4f1b-526a-827b-7978289f46f1', '2026-06-14', null, 'VN', 2, '', 'Alicja Mech', 'facebook-skupina'),
+  ('edc8bdfc-5820-5b3e-b57e-718c656370e1', '98e767db-a231-5715-a114-42813e7fb9b7', 'cbb7b75e-ed0c-508d-bad3-8b90720a31cb', '2026-06-14', null, 'VN', 1, '', 'Alicja Mech', 'facebook-skupina'),
+  ('0ec3d999-a0e6-5de1-a467-0e3568d51ffb', '98e767db-a231-5715-a114-42813e7fb9b7', '493a98d8-d33c-5701-b0d1-8b8eaf3b2264', '2026-06-14', null, 'VN', 1, '', 'Alicja Mech', 'facebook-skupina'),
+  ('f28e9087-2ee8-51ef-b967-45593391309e', '98e767db-a231-5715-a114-42813e7fb9b7', '4338c30f-f2d7-5e33-a71f-ba40007acc20', '2026-06-14', null, 'VN', 1, 'BP', 'Alicja Mech', 'facebook-skupina'),
+  ('d34234b0-1016-5eb8-b1d8-97abc1d04939', '98e767db-a231-5715-a114-42813e7fb9b7', '529ba268-0b7a-5187-b7f8-71ab2200e560', '2026-06-14', null, 'V', 1, '(třída čestná)', 'Alicja Mech', 'facebook-skupina'),
+  ('181ea0d9-43d1-5346-a02d-9a8e0ee40109', '83619464-4c9b-50c4-9ad9-3bd30117f2a9', '1ada6c19-235e-5436-bd5c-faab4abae0b5', '2024-10-26', null, null, null, 'CAC, CACIB, BOB, BIG1', 'Salina Toma Loredana', 'facebook-skupina'),
+  ('16325d27-3aeb-569a-b94b-5c55dc5938ea', '72fd7246-d97e-5345-adaa-fae33f3db7a8', '1ada6c19-235e-5436-bd5c-faab4abae0b5', '2024-10-27', null, null, null, 'CAC, CACIB, BOS', null, 'facebook-skupina'),
+  ('753ca76f-38ff-550f-a0d3-c34df2731693', '984983f7-d762-5cb2-bf81-25c693777f06', '71ca37e8-73b2-58da-9254-aa7fd9fc3767', '2025-05-24', null, 'V', 1, '(třída čestná), BIS čestné třídy 3. místo', 'Alicja Mech', 'facebook-skupina'),
+  ('40ee74be-9313-5bfd-8ec4-acdaa473ce66', 'd899d30a-1117-523f-a232-e39d9340b709', '16ba7aec-a623-50ec-b2d2-061c8981830f', '2026-10-11', null, 'V', 1, 'CAJC, CACIB-J, BOJ, BOB, FCI II juniorů 2. místo', 'Tibor Havelka', 'facebook-skupina'),
+  ('9efe56dd-df18-530b-b161-5f3fb60f527d', '36855665-4010-57b8-b89b-51b54a9bfa92', 'e2595ddc-b2bd-5fce-85e6-87c2da6131f7', '2026-10-23', null, 'V', 1, 'CAC, CACIB, BOS', 'Supuka', 'facebook-skupina'),
+  ('c30522e0-73a8-551c-aeff-7f3bf7d2f955', 'cd00e0ca-9f4d-5c7f-951a-94d5dd1c6311', 'e2595ddc-b2bd-5fce-85e6-87c2da6131f7', '2026-10-24', null, 'V', 1, 'CAC, CACIB, BOS', 'Drin Zhaveli', 'facebook-skupina'),
+  ('79ff820b-da9e-5b23-abb2-fbadfc4cdc63', 'dbc41acb-047f-578f-bdf1-1e3530f5c120', 'e2595ddc-b2bd-5fce-85e6-87c2da6131f7', '2026-10-25', null, 'V', 1, 'CAC, CACIB', null, 'facebook-skupina'),
+  ('d75b7c7c-72ea-50d1-91cd-2209adff4ee1', '39680990-3a3e-577b-9a7b-c68f91a6ef2d', 'f1e42d37-cc73-526c-b1d3-191b092be14d', '2026-10-03', null, 'V', 1, 'CAC (mezitřída)', 'M. Franzetti', 'facebook-skupina'),
+  ('f1d9e9ae-0ca8-50c6-ba0c-ba681e8374a3', '2b297cb8-0db1-5e27-ab16-918637be6416', 'f1e42d37-cc73-526c-b1d3-191b092be14d', '2026-09-12', null, 'V', 1, 'CAC', 'Veronique Maunder', 'facebook-skupina'),
+  ('1a7b9790-76c5-5e7e-86e1-05988c5a77fc', '842f2362-4e00-56de-863c-14f5f5306541', '1af6b5cf-d550-5da6-b7f1-21179132d5d6', '2026-11-29', null, 'V', 1, 'BOV, BOB, BIG II 3. místo, BIS veteránů (třída veteránů)', 'Denk Csaba', 'facebook-skupina'),
+  ('8a030165-39c1-542b-a9fe-d9d68436492d', '842f2362-4e00-56de-863c-14f5f5306541', 'be803e32-27e3-5ee9-9724-c84c3331551e', '2026-11-29', null, 'V', 1, 'CAJC (třída mladých)', 'Denk Csaba', 'facebook-skupina'),
+  ('a6c4adba-a2c5-5e24-aa08-621ba3258133', '842f2362-4e00-56de-863c-14f5f5306541', '716b3119-5531-5998-90f6-40e799f91ee1', '2026-11-29', null, 'V', 1, 'CAC, Národní vítěz (třída otevřená)', 'Denk Csaba', 'facebook-skupina'),
+  ('c063da2c-5988-5b01-8adb-2ed68285c17c', '842f2362-4e00-56de-863c-14f5f5306541', 'd69ba115-d0fa-53ac-8e79-3a0fb1aa7eb5', '2026-11-29', null, 'V', 1, 'CAJC, BOS (třída mladých)', 'Denk Csaba', 'facebook-skupina'),
+  ('bb92e240-e631-56ef-9d03-2d3f1c9b65be', '842f2362-4e00-56de-863c-14f5f5306541', '232f75cd-976d-50a5-8d60-1e53d59a1729', '2026-11-29', null, 'V', 1, 'CAJC, BOJ, BOS', null, 'facebook-skupina'),
+  ('d8fb9b01-59ed-594f-9972-98880c4ce072', '842f2362-4e00-56de-863c-14f5f5306541', '36f17abc-ffc0-5c3e-a94b-7cdd4db2ed62', '2026-11-29', null, 'V', 1, 'CAJC', null, 'facebook-skupina'),
+  ('06518fd2-ae84-5484-8930-9269ad3ba2b6', '842f2362-4e00-56de-863c-14f5f5306541', '04df8832-6675-515c-ac46-503e41a15541', '2026-11-29', null, 'V', 1, 'CAJC, BOJ (třída mladých)', null, 'facebook-skupina'),
+  ('b405ff67-9b05-51bb-87b8-7a9908809f5e', '18512dbb-0049-5191-a9c0-a4235861b5ad', '00bd5ec6-0ef4-58e3-afad-f5e8f7b8f686', '2025-05-31', null, 'V', 2, '(třída čestná)', 'Ewa Kozlowska', 'facebook-skupina'),
+  ('5ef20a07-574c-5cba-8bb9-792b19cf46a1', '4fde0d8f-bfde-54bd-a4eb-f9ef87424e95', '00bd5ec6-0ef4-58e3-afad-f5e8f7b8f686', '2025-06-01', null, 'V', 1, '(třída čestná)', 'Wanda Kotik', 'facebook-skupina'),
+  ('8fbd9973-ba68-5f18-adcc-8ae4c5af3dce', '18512dbb-0049-5191-a9c0-a4235861b5ad', '460a3e59-5054-5f22-8350-431f87bc1c25', '2025-05-31', null, 'V', 2, '(třída mladých)', 'Ewa Kozlowska', 'facebook-skupina'),
+  ('316422d4-34fe-538a-b92a-bea97f3bd1d6', '4fde0d8f-bfde-54bd-a4eb-f9ef87424e95', '460a3e59-5054-5f22-8350-431f87bc1c25', '2025-06-01', null, 'V', 1, 'CAJC, BOJ', 'Wanda Kotik', 'facebook-skupina'),
+  ('8a2acdf4-e718-5a5e-b785-a17841b88f35', '9f9dd821-85b4-5c1c-82d5-377e4efb3d46', '10270913-2f6b-5894-b419-286d4c499910', '2026-10-03', null, 'V', 1, 'CAC', 'Daniel Depil', 'facebook-skupina'),
+  ('5f15486e-aeb5-5fb2-9a94-507e722e3128', '527608e9-d521-5c36-82d5-728785de0370', '10270913-2f6b-5894-b419-286d4c499910', '2026-10-04', null, 'V', 1, 'CAC, res. CACIB', 'Regina Bachmann', 'facebook-skupina'),
+  ('f7536bd5-ac89-5818-9ab4-aaa596fe112e', 'bd478808-152e-5631-aaaf-5a6e224f7b9c', 'eb2f55b8-d09f-56ca-a2e8-e5b96275fee2', '2022-06-18', null, 'V', 1, 'BOV (třída veteránů)', 'Nándor Almási', 'facebook-skupina'),
+  ('050ada7b-4543-5212-80de-2b811306b350', 'bd478808-152e-5631-aaaf-5a6e224f7b9c', '830173d0-708a-5d03-b467-a25d15ad0d3a', '2022-06-18', null, 'VD', 1, '(mezitřída)', 'Nándor Almási', 'facebook-skupina'),
+  ('2fc2ce37-8239-5896-954d-82f840b58959', 'bd478808-152e-5631-aaaf-5a6e224f7b9c', 'f2dde72f-d1ae-5405-89ef-ec99807be55a', '2022-06-18', null, 'VD', 3, '(třída otevřená)', 'Nándor Almási', 'facebook-skupina'),
+  ('14fa8de0-2616-5d6f-bbcd-c499e06d7e6e', 'bd478808-152e-5631-aaaf-5a6e224f7b9c', '1e57f90a-9973-54f2-8ad2-89df61481e01', '2022-06-18', null, 'V', 3, '(mezitřída)', 'Nándor Almási', 'facebook-skupina'),
+  ('6d5819b2-334f-5e7a-a404-c9e15a1cd90c', 'e05b17b4-a2a3-582d-b88b-336ca895b573', 'eb2f55b8-d09f-56ca-a2e8-e5b96275fee2', '2021-10-02', null, 'V', 1, 'Světový vítěz veteránů, BOV', 'Miroslav Václavík', 'facebook-skupina'),
+  ('b2cefa2b-5ce9-589f-8639-9ea8528d6364', 'e05b17b4-a2a3-582d-b88b-336ca895b573', 'ebf26fc0-88f9-5cc9-a7ea-af819ec8d6a8', '2021-10-02', null, 'V', 2, 'res. CAC', 'Miroslav Václavík', 'facebook-skupina'),
+  ('ffda13b9-5bde-5fa7-b8b7-68a1c0eaa9e5', 'e05b17b4-a2a3-582d-b88b-336ca895b573', '1e57f90a-9973-54f2-8ad2-89df61481e01', '2021-10-02', null, 'V', 1, 'CAJC, Světový vítěz juniorů, BOJ', 'Miroslav Václavík', 'facebook-skupina'),
+  ('89b380e2-d2f9-57ba-9a0a-c5b3ad1571c7', 'd899d30a-1117-523f-a232-e39d9340b709', 'd835dc3d-81e9-5a19-a4b2-92f2d5b6fdde', '2026-10-11', null, 'V', 1, 'CAC, CACIB, BOB, FCI II 2. místo', 'Tibor Havelka', 'facebook-skupina'),
+  ('2f0d6e7e-e633-53be-b5b9-73209846fcb8', '39680990-3a3e-577b-9a7b-c68f91a6ef2d', 'd835dc3d-81e9-5a19-a4b2-92f2d5b6fdde', '2026-10-03', null, 'V', 1, 'CAC, vítěz speciální výstavy', 'M. Franzetti', 'facebook-skupina'),
+  ('97df8f20-bd96-5601-82a0-8bfbdf385e13', '220a93ae-68e2-5c3b-96ca-10c3ae92c52f', '873e238a-400b-5fc6-9d0a-2b8a3251d44b', '2023-10-14', null, null, null, 'celkový vítěz (36 psů)', null, 'facebook-skupina'),
+  ('e84b8f18-d52b-5b56-a23a-c73682d691fa', 'ce66d452-34cf-57a2-8f12-38332204a054', '873e238a-400b-5fc6-9d0a-2b8a3251d44b', '2024-09-28', null, null, null, 'celkový vítěz (22 psů)', null, 'facebook-skupina'),
+  ('66cbc5d6-dee9-5632-b36f-09bd9604b679', '65021861-284d-57f4-aef7-d4e89e6ca145', '1447f01b-ad52-5c49-ae9f-c787b06a662f', '2018-05-08', null, 'VN', 1, '', 'Milan Krinke', 'facebook-skupina'),
+  ('3b31321b-9c5a-5a49-87de-91e519358811', 'c87198b9-b27c-5b38-bd96-8124c748c856', '217f1461-07b8-54ae-ae2a-00c41c5b4cc6', '2022-02-05', null, 'V', 2, '(třída mladých)', 'Roberto Schill', 'facebook-skupina'),
+  ('3441192d-665d-5dca-82de-c0b258012dcb', 'c87198b9-b27c-5b38-bd96-8124c748c856', '282f0a82-117d-5919-a6f1-65397e0b2900', '2022-02-05', null, 'V', 1, 'CAJC (třída mladých)', 'Roberto Schill', 'facebook-skupina'),
+  ('d676a22d-c6a1-5d37-a412-d2d95172a48b', 'c87198b9-b27c-5b38-bd96-8124c748c856', '7c0a0d0e-dac3-5547-b890-c9030ece267f', '2022-02-05', null, 'V', 1, '(třída mladých)', 'Roberto Schill', 'facebook-skupina'),
+  ('be606e62-0f74-5b0d-913f-5a149d5fe8ba', '24b89d7a-c3ad-514e-970d-0718c332b546', '217f1461-07b8-54ae-ae2a-00c41c5b4cc6', '2022-02-06', null, 'V', 2, '(třída mladých)', 'Otakar Vondrouš', 'facebook-skupina'),
+  ('53643651-3974-5533-b448-a7c57df081a8', '24b89d7a-c3ad-514e-970d-0718c332b546', '282f0a82-117d-5919-a6f1-65397e0b2900', '2022-02-06', null, 'V', 2, '(třída mladých)', 'Otakar Vondrouš', 'facebook-skupina'),
+  ('817db272-b20e-5fdc-bbb7-5b4b3095198c', '24b89d7a-c3ad-514e-970d-0718c332b546', '7c0a0d0e-dac3-5547-b890-c9030ece267f', '2022-02-06', null, 'VD', 1, '(třída mladých)', 'Otakar Vondrouš', 'facebook-skupina'),
+  ('c5347d68-5103-5d29-ae84-8910c23fe08e', '61f261a4-4d07-54d3-bb92-61c57051dfa0', '940126a4-860e-50ee-ad99-737c5de8455d', '2023-09-10', null, 'V', 1, 'CAC', 'Piskay', 'facebook-skupina'),
+  ('ce7fc10c-debb-586c-a5ed-56b264a0c817', '61f261a4-4d07-54d3-bb92-61c57051dfa0', 'c5227752-585c-558e-97ed-17c055e3ea55', '2023-09-10', null, 'VN', 1, '', 'Piskay', 'facebook-skupina'),
+  ('e3ebe03d-70f5-5961-a78a-1e1da7b7879e', '18512dbb-0049-5191-a9c0-a4235861b5ad', 'c885eb36-4239-5b9c-92c7-cfc180109124', '2025-05-31', null, 'V', 1, 'CAC (třída vítězů, 5 psů)', null, 'facebook-skupina'),
+  ('b9ca4f84-cc7e-5b96-967e-9070c042e887', '5bb11ed0-deb3-522e-8922-218d3e75b47f', 'd3a58468-2128-5341-b2f3-ad5f020d580c', '2022-05-15', null, 'V', 2, '(třída čestná)', 'Čelakovský', 'facebook-skupina'),
+  ('3c5c991c-7fa1-5c45-b55c-fc840b65770b', '5bb11ed0-deb3-522e-8922-218d3e75b47f', '8a03aa5c-2d10-520a-8da2-5589e7ce70e9', '2022-05-15', null, 'V', 1, 'BOV, BIS veteránů', 'Čelakovský', 'facebook-skupina'),
+  ('d5efc573-218d-5051-aedd-2cede32f697e', '5bb11ed0-deb3-522e-8922-218d3e75b47f', '5f4ef860-5965-5a05-b0dc-23ef83686459', '2022-05-15', null, 'VD', 4, '', 'Čelakovský', 'facebook-skupina'),
+  ('2d0f9766-b3a3-5de4-915e-696af60c4d37', '5bb11ed0-deb3-522e-8922-218d3e75b47f', '705b4427-60a1-53a6-a9fb-5cf0a022fd42', '2022-05-15', null, 'V', 2, 'res. CAC', 'Čelakovský', 'facebook-skupina'),
+  ('3f5876fb-a367-55db-9bad-20cd99d68a49', 'f72c5c99-600e-590f-a96c-29724e953252', '20f7eac9-76d5-5e82-909b-37c90bcfa40c', '2019-06-07', null, 'VN', 1, 'World Special Minor Puppy Winner', null, 'facebook-skupina'),
+  ('32cda2d8-3d17-51b7-9f82-f37c91804883', 'f72c5c99-600e-590f-a96c-29724e953252', '705b4427-60a1-53a6-a9fb-5cf0a022fd42', '2019-06-07', null, 'VN', 2, '', null, 'facebook-skupina'),
+  ('9310903c-fceb-56e0-9e25-ec7fa4544a65', 'f72c5c99-600e-590f-a96c-29724e953252', '8a03aa5c-2d10-520a-8da2-5589e7ce70e9', '2019-06-07', null, 'V', 3, '', null, 'facebook-skupina'),
+  ('72d8e70e-02f9-50c1-8f87-d2119124c49d', 'f72c5c99-600e-590f-a96c-29724e953252', 'd3a58468-2128-5341-b2f3-ad5f020d580c', '2019-06-07', null, 'V', 1, 'BOV, World Special Veteran Winner', null, 'facebook-skupina'),
+  ('661304a3-9805-5a57-ae50-7e51d6b1124c', 'f72c5c99-600e-590f-a96c-29724e953252', '07c481c7-c65c-52fc-9d12-624ece6e00c3', '2019-06-07', null, 'V', 1, 'CAC', null, 'facebook-skupina'),
+  ('7c22189f-7c8c-59af-aef9-5327835db40d', '552fcd56-693d-51b4-a3cf-10feffa60e80', '5db7335c-0000-59d1-a3c4-acb680a77310', '2025-08-15', null, 'V', 1, 'CAC, res. CACIB (třída otevřená)', null, 'facebook-skupina'),
+  ('4e55d0a7-2662-5d4d-984c-f2a4611c7dce', '27760bdf-9b6a-5eeb-b109-c3c676b8d832', '5db7335c-0000-59d1-a3c4-acb680a77310', '2025-08-16', null, 'V', 1, 'CAC, CACIB, BOB (třída šampionů)', null, 'facebook-skupina'),
+  ('028df67b-4ac4-5681-90aa-95e329fd7430', '5579f31d-1bd6-59d9-9327-9a7fd9d41d1c', '5db7335c-0000-59d1-a3c4-acb680a77310', '2025-08-17', null, 'V', 1, 'CAC, CACIB, BOB (třída šampionů)', null, 'facebook-skupina'),
+  ('95ca11e2-7cdd-5108-8a2e-22c409316663', 'ce3c921e-de50-517b-8b68-39a040d7d17a', '7e179269-4ebb-5b35-bf33-2be5255f0704', '2026-05-02', null, 'V', 1, 'CAJC, J-BOB, Klubový vítěz mladých, BIS Junior 3', null, 'facebook-skupina'),
+  ('78e363ea-573f-515f-941d-4ca3aefc128a', 'e3bc3998-4445-5f17-9a16-f0740bd07e3b', '7e179269-4ebb-5b35-bf33-2be5255f0704', '2026-05-03', null, 'V', 1, 'CAJC, EuDDC vítěz mladých', null, 'facebook-skupina'),
+  ('f2cde723-acfd-5c92-8954-76378417551a', '1f7f01c9-819e-5fdf-93bd-e233f670c542', '16305e62-e0ac-5633-bd2f-3275fe21ce59', '2023-07-15', null, 'V', 2, 'res. CAC (třída šampionů)', null, 'facebook-skupina'),
+  ('be3b1fb9-381b-5e5f-b035-612691207bc6', '73b8ef9e-4374-5576-abf5-0a6cebc63e9c', '16305e62-e0ac-5633-bd2f-3275fe21ce59', '2023-07-16', null, 'V', 2, 'res. CAC (třída šampionů)', null, 'facebook-skupina'),
+  ('1516cd9a-2979-5c4c-ace1-9f6fe8bc5872', '1f7f01c9-819e-5fdf-93bd-e233f670c542', 'c8cd0515-7fb0-5286-8c7d-8e12c0193582', '2023-07-15', null, 'VD', null, '(třída otevřená)', null, 'facebook-skupina'),
+  ('f553c122-0b42-5a9f-9097-fbd4756a1b07', '73b8ef9e-4374-5576-abf5-0a6cebc63e9c', 'c8cd0515-7fb0-5286-8c7d-8e12c0193582', '2023-07-16', null, 'V', 1, 'CAC (třída otevřená)', null, 'facebook-skupina'),
+  ('bc85dd17-c224-578f-bf2a-4e78bf57e43b', 'a5778722-7784-5723-b702-9426a839be68', '5759c003-0227-5697-a5e1-88869c5d4527', '2025-04-12', null, null, null, 'Evropský vítěz veteránů 2025', 'Andrzej Szutkiewicz', 'facebook-skupina'),
+  ('8faf2f08-e2db-52ad-8fcb-5af8e8ba249c', '968cf6b1-0365-5006-8bbe-d62ecc6e917e', '567ee2aa-4276-55c0-b05e-f6a6421a12d9', '2023-12-08', null, 'VD', 1, '(třída veteránů)', 'Milan Krinke', 'facebook-skupina'),
+  ('6b3ac6e3-939b-5653-9814-97a31d9d01fc', 'c202312a-1105-548c-89f3-22027120b541', '567ee2aa-4276-55c0-b05e-f6a6421a12d9', '2023-12-09', null, 'V', 1, 'CACIB-V, BOV (třída veteránů)', 'Carmen Guisado Navarro', 'facebook-skupina'),
+  ('96509314-6923-5cbf-909b-8850dbdb17a6', 'b4406324-1972-5dc3-b76a-bb4f2f15e774', '567ee2aa-4276-55c0-b05e-f6a6421a12d9', '2023-12-10', null, 'VD', 1, '(třída veteránů)', 'Miroslav Václavík', 'facebook-skupina'),
+  ('966e76b4-da18-566c-8f60-d4ebaa9d1af2', '39dffb94-161d-5f22-adc9-7e157982ae44', '44d864f4-a57a-513d-bc98-2578efe77a37', '2026-06-13', null, 'V', 1, 'CAC', 'Siniša Cujan', 'facebook-skupina'),
+  ('a287404b-fcde-5b53-98a1-6ca8ebac213e', '98e767db-a231-5715-a114-42813e7fb9b7', '44d864f4-a57a-513d-bc98-2578efe77a37', '2026-06-14', null, 'V', 1, 'CAC', 'Alicja Mech', 'facebook-skupina'),
+  ('e547a996-0e01-5e8c-9c4c-cb4987d0f16a', '8bba594e-e6c3-5209-b8c9-37d1f05f9f83', 'a9806522-7c83-516f-866e-8a907d250af1', '2018-02-03', null, 'V', 1, 'CAC, res. CACIB (mezitřída)', 'Bojan Matakovic', 'facebook-skupina'),
+  ('3ee9a52d-10dd-5e5f-9937-41231bfd013e', 'aba3660d-1215-5f49-95b3-e2c7f2c13fd0', '5f498e6a-ade5-5534-b5f1-a511b4f86386', '2024-06-15', null, 'V', 3, '(třída veteránů)', 'John McGlynn', 'facebook-skupina'),
+  ('91561af9-791b-585b-91e9-0a5c63ae9260', 'b827e185-c480-54e0-a7d7-ba167a7ad2f7', '5f498e6a-ade5-5534-b5f1-a511b4f86386', '2024-06-16', null, 'V', 2, '(třída veteránů)', 'Yvonne McGlynn', 'facebook-skupina'),
+  ('7bf895bc-0d0b-56f6-a3e0-69025a722b7f', 'b827e185-c480-54e0-a7d7-ba167a7ad2f7', '3efb2f17-6dde-5ad8-826d-62ddeca412a2', '2024-06-16', null, null, null, 'BOB', null, 'facebook-skupina'),
+  ('b22ea46e-a7e7-5519-8058-e9e55f679778', 'c0b9d672-41d3-5b77-aa3f-ea1dcb1bcdd4', 'b1215116-f4a3-5a54-8f1a-63c6881be4a5', '2022-12-04', null, 'V', 1, 'CAC, Národní vítěz', null, 'facebook-skupina'),
+  ('cb336d3e-90b0-5dcb-a342-91a5ea2ad25f', 'aba3660d-1215-5f49-95b3-e2c7f2c13fd0', 'c6c60b3c-def6-55be-aeaa-72652feda3b1', '2024-06-15', null, 'V', 1, '(třída čestná)', null, 'facebook-skupina'),
+  ('ccceefbd-d84a-5ac0-8e31-6d1ef2ce5094', 'b827e185-c480-54e0-a7d7-ba167a7ad2f7', 'c6c60b3c-def6-55be-aeaa-72652feda3b1', '2024-06-16', null, 'V', 1, '(třída čestná)', null, 'facebook-skupina'),
+  ('8e33a919-0b10-5349-a4c8-9e83e668eb58', '2b2021c7-79b5-5dd2-a925-1a6f57b17d8d', '4d20ba61-a61b-5ea0-a0fb-e3498d8f9080', '2022-07-23', null, 'V', 1, 'vítěz třídy, Krajský vítěz (třída otevřená)', null, 'facebook-skupina'),
+  ('49260348-372e-5aa2-ac69-423f795ead31', '08da4e52-e8e7-55c7-90b1-1659a77e0bef', 'f553a242-e34d-51b7-8c3c-a421cddeefd1', '2026-06-28', null, 'V', 1, 'CAC, vítěz třídy', 'Milan Plundra', 'facebook-skupina'),
+  ('9c7c0c5e-8cfe-5049-bcea-10cd6497bd4e', '2b297cb8-0db1-5e27-ab16-918637be6416', '4eca5272-a048-5e0f-be27-e78abdcc3ba9', '2026-09-12', null, 'V', 1, 'CWC, BOS, BIS II BOS (třída otevřená)', 'Veronique Maunder', 'facebook-skupina'),
+  ('65eaa6e5-e1ae-596f-9aa7-be389c12b1fc', '39680990-3a3e-577b-9a7b-c68f91a6ef2d', '53bd44dd-8441-5e3f-9cff-1e070c350dab', '2026-10-03', null, 'V', 1, '(třída veteránů)', 'M. Franzetti', 'facebook-skupina'),
+  ('d0d31155-577b-59ac-b611-fa74395d9d36', '39680990-3a3e-577b-9a7b-c68f91a6ef2d', '2aa2d44c-450a-52c4-b0f2-f1f9519f31c9', '2026-10-03', null, 'V', 2, 'res. CAC (třída otevřená)', 'M. Franzetti', 'facebook-skupina'),
+  ('579a2d84-793f-51ac-a9ef-50ae4b96af85', '39680990-3a3e-577b-9a7b-c68f91a6ef2d', '730c6b06-e0af-5423-95f3-36920661773d', '2026-10-03', null, 'VN', 2, '(třída dorostu)', 'M. Franzetti', 'facebook-skupina'),
+  ('2b0eaaba-d761-517a-ba7e-67fc60b7aafc', '39680990-3a3e-577b-9a7b-c68f91a6ef2d', 'a0de6120-ebba-51e4-b34f-f509dc52063f', '2026-10-03', null, 'VN', 4, '(třída dorostu)', 'M. Franzetti', 'facebook-skupina');
 -- vloží jen psy, kteří v databázi jsou, a jen když už pes nemá výsledek ze stejného dne
 insert into public.event_results (id, event_id, dog_id, class, grade, placement, awards, judge, verified, source)
 select w.id, w.event_id, w.dog_id, w.class, w.grade, w.placement, w.awards, w.judge, false, w.source
@@ -873,7 +1040,7 @@ on conflict (id) do nothing;
 delete from public.events e where e.source in ('web-stanice', 'facebook-skupina')
    and not exists (select 1 from public.event_results r where r.event_id = e.id);
 
--- 3) Návrhy změn ke schválení: 17 (tituly, úmrtí, poznámky). Autor = první správce.
+-- 3) Návrhy změn ke schválení: 43 (tituly, úmrtí, poznámky). Autor = první správce.
 insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
 select '8e30ada7-5535-5fce-a0fc-4946a414c6ae', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', '{"death_date": "2021-08-18", "is_deceased": true}'::jsonb, jsonb_build_object('death_date', d.death_date, 'is_deceased', d.is_deceased), 'Datum úmrtí podle webu stanice: https://charliestars.webnode.cz/in-memoriam'
   from public.dogs d where d.id = 'bc082758-8c8b-5f94-af08-691101e985fe' and exists (select 1 from public.profiles where is_admin)
@@ -887,60 +1054,164 @@ select 'e0eca8ae-4b0c-51e0-99df-746204440c5f', (select id from public.profiles w
   from public.dogs d where d.id = '88e4540a-b284-5755-84c7-77a1ab5c4af7' and exists (select 1 from public.profiles where is_admin)
 on conflict (id) do nothing;
 insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
-select '5713f22d-0558-535b-b0ef-ce2d6ba6884d', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Junior šampion ČR (splněno v 10 měsících)')), jsonb_build_object('titles', d.titles), 'Facebook skupina · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2026-10-03'
+select '5713f22d-0558-535b-b0ef-ce2d6ba6884d', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Junior šampion ČR (splněno v 10 měsících)')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2026-10-03'
   from public.dogs d where d.id = '29a6f0ed-ad72-501a-ad34-b23008fb0f03' and exists (select 1 from public.profiles where is_admin)
 on conflict (id) do nothing;
 insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
-select 'ef7a1840-576d-546d-aefa-948515b5898e', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Grand šampion ČR, Junior šampion ČR a SK')), jsonb_build_object('titles', d.titles), 'Facebook skupina · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2026-10-03'
+select 'ef7a1840-576d-546d-aefa-948515b5898e', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Grand šampion ČR, Junior šampion ČR a SK')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2026-10-03'
   from public.dogs d where d.id = '1808e8a1-f7b8-57fa-bcfe-bb4a193dc741' and exists (select 1 from public.profiles where is_admin)
 on conflict (id) do nothing;
 insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
-select '763ba109-88b0-5418-8130-11c4294be93e', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Šampion SK, Puppy šampion SK, EuDDC licence')), jsonb_build_object('titles', d.titles), 'Facebook skupina · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2026-10-03'
+select '763ba109-88b0-5418-8130-11c4294be93e', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Šampion SK, Puppy šampion SK, EuDDC licence')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2026-10-03'
   from public.dogs d where d.id = '9d6f9e02-7b03-51de-9d5b-b3ab8a94fe74' and exists (select 1 from public.profiles where is_admin)
 on conflict (id) do nothing;
 insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
-select 'e25c4a81-7510-5ff7-b33e-fdafda061f15', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Junior šampion ČR, výška 81 cm')), jsonb_build_object('titles', d.titles), 'Facebook skupina · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2026-09-28'
+select 'e25c4a81-7510-5ff7-b33e-fdafda061f15', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Junior šampion ČR, výška 81 cm')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2026-09-28'
   from public.dogs d where d.id = '1c765da2-5286-5c77-889d-c2470c60f310' and exists (select 1 from public.profiles where is_admin)
 on conflict (id) do nothing;
 insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
-select '7695a4ea-27bd-5bf8-aa63-4c55c030dd12', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Šampion Litvy')), jsonb_build_object('titles', d.titles), 'Facebook skupina · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2026-09-09'
+select '7695a4ea-27bd-5bf8-aa63-4c55c030dd12', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Šampion Litvy')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2026-09-09'
   from public.dogs d where d.id = 'd26463ed-734b-567c-854a-d7938cf79c97' and exists (select 1 from public.profiles where is_admin)
 on conflict (id) do nothing;
 insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
-select '4663c793-42ac-58c3-b7cc-bc3e92c3e640', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Interšampion')), jsonb_build_object('titles', d.titles), 'Facebook skupina · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2023-06-27'
+select '4663c793-42ac-58c3-b7cc-bc3e92c3e640', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Interšampion')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2023-06-27'
   from public.dogs d where d.id = '6cc1c1f7-ff77-58c5-b552-8c157633d936' and exists (select 1 from public.profiles where is_admin)
 on conflict (id) do nothing;
 insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
-select 'de68214e-3b33-51f8-9bb2-0f7b21069ee9', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Český junior šampion')), jsonb_build_object('titles', d.titles), 'Facebook skupina · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2020-02-02'
+select 'de68214e-3b33-51f8-9bb2-0f7b21069ee9', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Český junior šampion')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2020-02-02'
   from public.dogs d where d.id = '47406d56-7672-59b3-bf7e-dc1c6128839c' and exists (select 1 from public.profiles where is_admin)
 on conflict (id) do nothing;
 insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
-select '06762226-56e6-5df7-b664-ce170b2508ec', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'C.I.B., JCh CZ, SK, A, Ch SK, BIS, BIG, multi BOB, 10× CACIB')), jsonb_build_object('titles', d.titles), 'Facebook skupina · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2024-07-02'
+select '06762226-56e6-5df7-b664-ce170b2508ec', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'C.I.B., JCh CZ, SK, A, Ch SK, BIS, BIG, multi BOB, 10× CACIB')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2024-07-02'
   from public.dogs d where d.id = '28758104-efca-5602-8453-32ee9e6b78c6' and exists (select 1 from public.profiles where is_admin)
 on conflict (id) do nothing;
 insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
-select '210878f5-ec83-5892-bcdd-fa53ff495345', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Šampion ČR a SR')), jsonb_build_object('titles', d.titles), 'Facebook skupina · neověřeno: Německá doga v ČR a na Slovensku (https://www.facebook.com/groups/146624015360289), příspěvek 2023-10-28'
+select '210878f5-ec83-5892-bcdd-fa53ff495345', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Šampion ČR a SR')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Německá doga v ČR a na Slovensku (https://www.facebook.com/groups/146624015360289), příspěvek 2023-10-28'
   from public.dogs d where d.id = '10270913-2f6b-5894-b419-286d4c499910' and exists (select 1 from public.profiles where is_admin)
 on conflict (id) do nothing;
 insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
-select '59af9250-079f-5741-b47d-b0f3bf94378f', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'C.I.B., Grand šampion ČR a SR, Šampion ČR a SR, Národní vítěz ČR, 9× BOB, 12× CACIB, 26× CAC')), jsonb_build_object('titles', d.titles), 'Facebook skupina · neověřeno: Německá doga v ČR a na Slovensku (https://www.facebook.com/groups/146624015360289), příspěvek 2013-11-10'
+select '59af9250-079f-5741-b47d-b0f3bf94378f', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'C.I.B., Grand šampion ČR a SR, Šampion ČR a SR, Národní vítěz ČR, 9× BOB, 12× CACIB, 26× CAC')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Německá doga v ČR a na Slovensku (https://www.facebook.com/groups/146624015360289), příspěvek 2013-11-10'
   from public.dogs d where d.id = '5ca7dea3-1a6e-56ec-856b-fe5e637a5d83' and exists (select 1 from public.profiles where is_admin)
 on conflict (id) do nothing;
 insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
-select 'f007afa9-a8da-5b5f-af40-ef1f2ddc9efc', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Český veterán šampion, Veterán interšampion')), jsonb_build_object('titles', d.titles), 'Facebook skupina · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2026-07-14'
+select 'f007afa9-a8da-5b5f-af40-ef1f2ddc9efc', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Český veterán šampion, Veterán interšampion')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2026-07-14'
   from public.dogs d where d.id = 'a79790c7-8157-5efa-9433-7aaf60e2973e' and exists (select 1 from public.profiles where is_admin)
 on conflict (id) do nothing;
 insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
-select '1de7223e-615f-5e32-8cc7-0be2eb5e3588', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Interšampion (C.I.B.)')), jsonb_build_object('titles', d.titles), 'Facebook skupina · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2017-10-10'
+select '1de7223e-615f-5e32-8cc7-0be2eb5e3588', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Interšampion (C.I.B.)')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2017-10-10'
   from public.dogs d where d.id = '64b4f115-e654-53f6-b2e7-7c3444e137f2' and exists (select 1 from public.profiles where is_admin)
 on conflict (id) do nothing;
 insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
-select 'abaf2302-69f1-533f-b1e3-4a72ece41f17', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Junior šampion Polska')), jsonb_build_object('titles', d.titles), 'Facebook skupina · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2026-02-12'
+select 'b4e64bc5-9e00-5aaa-b804-6f64726faf4b', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Junior šampion CZ, Národní vítěz CZ 2012')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2013-12-28'
+  from public.dogs d where d.id = 'd3a58468-2128-5341-b2f3-ad5f020d580c' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select 'abaf2302-69f1-533f-b1e3-4a72ece41f17', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Junior šampion Polska')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2026-02-12'
   from public.dogs d where d.id = '307145d5-22cf-5089-b5ce-6044cca86779' and exists (select 1 from public.profiles where is_admin)
 on conflict (id) do nothing;
 insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
-select 'e9a4d0b9-7e8e-5ba8-9630-f4e655f2ff99', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Grand šampion ČR')), jsonb_build_object('titles', d.titles), 'Facebook skupina · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2026-09-12'
+select 'e9a4d0b9-7e8e-5ba8-9630-f4e655f2ff99', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Grand šampion ČR')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Německá doga - Rady, tipy a povídání (https://www.facebook.com/groups/298310953592685), příspěvek 2026-09-12'
   from public.dogs d where d.id = 'f553a242-e34d-51b7-8c3c-a421cddeefd1' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select 'afc42c38-71a0-53b8-834f-753a8422c1d9', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Šampion ČR')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2025-06-23'
+  from public.dogs d where d.id = '6812d287-0229-5b48-8b71-583f8b400d97' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select '80cea257-09a9-591f-89fa-db573487ff4c', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Junior šampion ČR')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2026-10-12'
+  from public.dogs d where d.id = '16ba7aec-a623-50ec-b2d2-061c8981830f' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select '374c90e1-839f-5150-897e-4582d398a085', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Junior šampion ČR')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2026-11-29'
+  from public.dogs d where d.id = 'be803e32-27e3-5ee9-9724-c84c3331551e' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select '66a56bdc-bc95-51e2-a6a1-c879af2fb629', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Puppy šampion SK')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2026-01-01'
+  from public.dogs d where d.id = 'a3665a21-8068-55ce-b1b6-b138b9dc909c' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select '3817ed43-e4cf-5b04-90aa-1708cb4905ff', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Šampion Rakouska, Interšampion')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2026-10-05'
+  from public.dogs d where d.id = '10270913-2f6b-5894-b419-286d4c499910' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select 'faeb8219-673f-59d9-86ee-86db96690126', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Nejstarší německá doga klubu (2025)')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2025-03-15'
+  from public.dogs d where d.id = 'a53f1457-8b86-5724-9054-3caaac20aba4' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select '7ecb12aa-1de4-52c1-a0a2-6f8fe38585fc', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'C.I.B.')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2025-03-15'
+  from public.dogs d where d.id = '3fd7d242-c7b2-51d5-b9f2-7d98017ca10e' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select '3ba41440-b053-5ec2-a923-f78bc0717fae', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'C.I.B.')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2025-03-15'
+  from public.dogs d where d.id = 'b330ddc2-15ac-5bb0-97a1-ab222e55ff18' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select 'ded56045-bffe-5e85-a2f8-fc01c9b55844', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'C.I.B.')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2025-03-15'
+  from public.dogs d where d.id = '64c45c53-95d6-56af-9501-4dc042f58f5c' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select '9178583f-0207-5774-a2c2-850c91ae3598', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'C.I.B.')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2023-04-06'
+  from public.dogs d where d.id = '4ed0b523-d01a-51f1-8343-0dff191d98d4' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select 'a52421c7-65a3-50ef-ac4e-2af7bb95a0dc', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'C.I.B.')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2023-04-06'
+  from public.dogs d where d.id = '0f653f5c-50a2-5e80-9a24-03980e91748e' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select '03c10aaf-08c5-5348-94af-486924e8ad91', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'C.I.B.')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2023-04-06'
+  from public.dogs d where d.id = '1af6b5cf-d550-5da6-b7f1-21179132d5d6' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select '74593c61-eb91-5c28-b88c-64052437c932', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Šampion ČR')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2026-01-25'
+  from public.dogs d where d.id = '6dbf5b96-02ca-5da1-9a91-a86adb6ecba3' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select '378122ac-342e-597e-b4c9-8aa02191eb7b', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Šampion SR')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2025-08-18'
+  from public.dogs d where d.id = '5db7335c-0000-59d1-a3c4-acb680a77310' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select 'd112bdbb-1e55-5049-a1df-75280cf0fd7d', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'C.I.B., Multi Ch, Klubový vítěz')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2021-05-31'
+  from public.dogs d where d.id = '5759c003-0227-5697-a5e1-88869c5d4527' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select '4e4f7592-f759-5402-b999-e9bc5befe51b', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Veterán šampion CZ, Šampion CZ a SK, Junior šampion CZ')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2016-10-15'
+  from public.dogs d where d.id = '38e4f549-0f60-563f-ad1d-5eb0688e550f' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select 'd5c54739-857f-5711-bdd0-bb3cee2c80d2', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Grand šampion ČR')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2024-12-01'
+  from public.dogs d where d.id = '410e79df-0665-5e66-b468-a82da3585a16' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select 'd372021f-56a7-555a-b21a-9f1a1941e780', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'J C.I.B., C.I.B., Multi Ch, Grand šampion')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2025-05-25'
+  from public.dogs d where d.id = 'bb63a690-1f09-5606-9d6e-527803c85dcc' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select 'a7cec868-6826-5e06-a586-13a7a855f63b', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Junior šampion ČR')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2026-07-23'
+  from public.dogs d where d.id = '1c765da2-5286-5c77-889d-c2470c60f310' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select 'bc1639ec-384e-5097-a940-a90e8a0c6323', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Junior šampion, Šampion ČR a Maďarska')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2026-08-24'
+  from public.dogs d where d.id = 'f553a242-e34d-51b7-8c3c-a421cddeefd1' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select 'a8ea3f52-c031-5377-a694-2b29a66d4de1', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Multi Baby šampion (BIH, MNE, MK, Kosovo)')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2024-09-05'
+  from public.dogs d where d.id = 'bb87be72-f1be-5603-bd16-ec1ca6798783' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select '6feb7def-06d8-5a9b-8aa5-dafa8ed4a072', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Šampion ČR, Grand šampion ČR, Šampion ČMKU')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2023-12-02'
+  from public.dogs d where d.id = '7c60fed8-830f-504d-a89a-33a02006a3bd' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select '2e4ec54b-8a18-5bbd-99b1-30d72e54f240', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', jsonb_build_object('titles', concat_ws(', ', nullif(d.titles, ''), 'Junior světový vítěz (World Dog Show Bologna 2026), Junior šampion Itálie')), jsonb_build_object('titles', d.titles), 'Facebook · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2026-06-06'
+  from public.dogs d where d.id = '4eca5272-a048-5e0f-be27-e78abdcc3ba9' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select '423b59d9-9e99-591b-a099-77ffd875d793', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', '{"death_date": "2026-01-23", "is_deceased": true}'::jsonb, jsonb_build_object('death_date', d.death_date, 'is_deceased', d.is_deceased), 'Datum úmrtí podle Facebooku · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2026-01-25'
+  from public.dogs d where d.id = '10e9f5de-0295-5541-9029-18ad291fd14f' and exists (select 1 from public.profiles where is_admin)
+on conflict (id) do nothing;
+insert into public.change_requests (id, created_by, entity_type, entity_id, op, payload, snapshot, note)
+select '69a74dd6-4ce4-56ec-9afb-3094722ee324', (select id from public.profiles where is_admin order by created_at limit 1), 'dog', d.id, 'update', '{"death_date": "2017-02-20", "is_deceased": true}'::jsonb, jsonb_build_object('death_date', d.death_date, 'is_deceased', d.is_deceased), 'Datum úmrtí podle Facebooku · neověřeno: Facebook – veřejné příspěvky (vyhledávání podle stanice) (https://www.facebook.com/search/posts/), příspěvek 2016-10-15'
+  from public.dogs d where d.id = '38e4f549-0f60-563f-ad1d-5eb0688e550f' and exists (select 1 from public.profiles where is_admin)
 on conflict (id) do nothing;
 
 commit;
