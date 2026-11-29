@@ -4,13 +4,24 @@ import { Verified } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
-export default async function Kennels() {
+export default async function Kennels({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const { q } = await searchParams;
   const supabase = await createClient();
-  const { data: kennels } = await supabase.from("kennels").select("*, dogs!dogs_kennel_id_fkey(color_group), litters(status)").order("name");
+  // u tisíců stanic ukazujeme jen ty se záznamy z posledních let, zbytek přes hledání
+  let query = supabase.from("kennels").select("*, dogs!dogs_kennel_id_fkey(color_group), litters(status)").order("name").limit(60);
+  if (q) query = query.ilike("name", `%${q.replace(/[%_,()]/g, "")}%`);
+  else {
+    const { data: recent } = await supabase.from("dogs").select("kennel_id").gte("birth_date", new Date(Date.now() - 4 * 3.156e10).toISOString().slice(0, 10)).not("kennel_id", "is", null).limit(2000);
+    const ids = [...new Set((recent ?? []).map((r) => r.kennel_id))];
+    query = query.in("id", ids.length ? ids.slice(0, 300) : ["00000000-0000-0000-0000-000000000000"]);
+  }
+  const { data: kennels } = await query;
   return (
     <main className="main">
       <section className="panel">
         <h1>Chovatelské stanice</h1>
+        <form className="row" action="/stanice"><input name="q" defaultValue={q} placeholder="Hledat stanici podle názvu" style={{ flex: "1 1 260px" }} /><button className="btn primary">Hledat</button></form>
+        {!q && <p className="small muted">Zobrazujeme stanice s odchovem za poslední 4 roky. Starší najdeš hledáním.</p>}
         <p className="muted">Profil stanice si chovatel spravuje sám: příběh, kontakty, vrhy a plánovaná spojení. Nemusí udržovat vlastní web.</p>
       </section>
       <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))" }}>
