@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { getSessionInfo } from "@/lib/supabase/server";
 import { DogCard, Empty } from "@/components/ui";
 import { GROUPS, type Dog } from "@/lib/dogs";
 
@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Dogs({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
-  const supabase = await createClient();
+  const { supabase, user } = await getSessionInfo();
   let q = supabase.from("dogs").select("*").order("birth_date", { ascending: false, nullsFirst: false }).limit(120);
   if (sp.raz && GROUPS[sp.raz]) q = q.eq("color_group", sp.raz);
   if (sp.sex === "M" || sp.sex === "F") q = q.eq("sex", sp.sex);
@@ -24,6 +24,7 @@ export default async function Dogs({ searchParams }: { searchParams: Promise<Rec
     <main className="main">
       <section className="panel">
         <h1>Psi</h1>
+        {!user && <p className="small muted">Kompletní databázi s historickými záznamy vidí zatím jen přihlášení členové. <a href="/zapojit-se">Požádej o přístup</a>.</p>}
         <form className="row" action="/psi">
           <input name="q" defaultValue={sp.q} placeholder="Jméno, volací jméno nebo číslo zápisu" style={{ flex: "1 1 260px" }} />
           {sp.raz && <input type="hidden" name="raz" value={sp.raz} />}
