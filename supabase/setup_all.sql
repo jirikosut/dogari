@@ -612,6 +612,19 @@ create policy "dogs: chovatel upravuje svá neověřená štěňata" on public.d
   for update to authenticated
   using (kennel_id is not null and public.is_kennel_member(kennel_id) and verified = false and created_by = auth.uid())
   with check (kennel_id is not null and public.is_kennel_member(kennel_id) and verified = false and created_by = auth.uid());
+
+-- ---------------------------------------------------------------------------
+-- Výslovná oprávnění pro API role (pro případ, že projekt nemá automatické granty).
+-- Co kdo skutečně smí, dál rozhoduje row-level security výše.
+-- ---------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select on all tables in schema public to anon, authenticated;
+grant insert, update, delete on all tables in schema public to authenticated;
+grant insert on public.signups to anon;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on all functions in schema public to anon, authenticated;
+revoke execute on function public.review_change_request(uuid, boolean, text, boolean) from anon;
+revoke execute on function public.set_verified(text, uuid, boolean) from anon;
 -- UKÁZKOVÁ DATA (smyšlená). Jména, kontakty i výsledky jsou vymyšlené pro testování.
 -- Skutečné jsou jen názvy organizací (FCI, ČMKU, ČMKS, KCHND) jako číselník.
 begin;
